@@ -27,12 +27,13 @@ M = [
  ("2900","rel","public","saat_teduh"),
  ("3000","proc","public","ringkasan_saat_teduh"),
  ("3100","con","public","saat_teduh_versi_check:bimk"),
+ ("3200","rel","public","masukan_balasan"),
 ]
 out = ["""-- =====================================================================
 -- SUSULAN MIGRASI · menjalankan file migrasi yang TERLEWAT, sekaligus
 --
 -- Cara pakai: salin SELURUH isi file ini ke Supabase → SQL Editor → Run.
--- File ini memeriksa satu per satu (…0600 sampai …3100) apakah sudah
+-- File ini memeriksa satu per satu (…0600 sampai …3200) apakah sudah
 -- pernah dijalankan, lalu hanya menjalankan yang belum, berurutan.
 -- Aman dijalankan berulang kali. Bila ada galat, semuanya dibatalkan
 -- (tidak ada yang setengah jadi).
