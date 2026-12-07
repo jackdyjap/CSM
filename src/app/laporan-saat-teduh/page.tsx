@@ -56,6 +56,9 @@ export default async function HalamanLaporanSaatTeduh({ searchParams }: PageProp
       <Judul kecil={peran.admin ? "Admin" : "Ketua Tim"}>Laporan saat teduh</Judul>
       <div className="mb-4 flex flex-wrap gap-2">
         <TautanTombol href="/beranda">← Beranda</TautanTombol>
+        <TautanTombol href={`/laporan-saat-teduh/cetak?bulan=${bulan}&g=${grafik}&cak=${encodeURIComponent(cak)}`}>
+          Unduh PDF
+        </TautanTombol>
         {kelompokDipilih ? (
           <TautanTombol href={tautan(`tim:${kelompokDipilih.tim_id}`)}>← Tim {kelompokDipilih.tim_nama}</TautanTombol>
         ) : timDipilih && !satuTim ? (
