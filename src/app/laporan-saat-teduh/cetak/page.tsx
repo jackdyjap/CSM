@@ -21,6 +21,7 @@ type BarisAnggota = {
  * Laporan Saat Teduh siap cetak / simpan PDF (keputusan 70): mengikuti bulan dan
  * cakupan yang dipilih, selalu dikelompokkan per tim lalu per kelompok. Hanya
  * angka (tanpa isi catatan); anggota yang belum melaksanakan hanya dihitung.
+ * Hanya tim/kelompok yang ada pelaksananya yang ditampilkan (keputusan 74).
  * Hak akses mengikuti ringkasan_saat_teduh (kelompok yang boleh saya lihat).
  */
 export default async function HalamanCetakSaatTeduh({ searchParams }: PageProps<"/laporan-saat-teduh/cetak">) {
@@ -42,11 +43,14 @@ export default async function HalamanCetakSaatTeduh({ searchParams }: PageProps<
         ? semuaBaris.filter((b) => b.tim_id === idCak)
         : semuaBaris;
   if (!error && jenis !== "semua" && baris.length === 0) redirect("/beranda");
+  // Hanya tim/kelompok yang ada datanya yang ditampilkan (keputusan 74); total tetap dari semua.
+  const tampil = baris.filter((b) => b.bersaat_teduh > 0);
+  const tersembunyi = baris.length - tampil.length;
 
   // Rincian anggota setiap kelompok dalam cakupan (aturan akses diperiksa database).
   const rincian = new Map<string, BarisAnggota[]>();
   await Promise.all(
-    baris.map(async (b) => {
+    tampil.map(async (b) => {
       const { data: d } = await supabase.rpc("saat_teduh_per_anggota", {
         p_kelompok: b.kelompok_id,
         p_bulan: `${bulan}-01`,
@@ -56,7 +60,7 @@ export default async function HalamanCetakSaatTeduh({ searchParams }: PageProps<
   );
 
   const perTim = new Map<string, { nama: string; kelompok: BarisRingkasanTeduh[] }>();
-  for (const b of baris) {
+  for (const b of tampil) {
     const t = perTim.get(b.tim_id) ?? { nama: b.tim_nama, kelompok: [] };
     t.kelompok.push(b);
     perTim.set(b.tim_id, t);
@@ -84,7 +88,7 @@ export default async function HalamanCetakSaatTeduh({ searchParams }: PageProps<
         teks: `${a.jumlah_hari}/${hariBulan} hari · ${persen(a.jumlah_hari, hariBulan)}`,
       }));
   } else if (jenis === "tim") {
-    batang = baris.map((k) => ({
+    batang = tampil.map((k) => ({
       kunci: k.kelompok_id,
       label: k.kelompok_nama,
       nilai: (k.bersaat_teduh / Math.max(1, k.punya_akun)) * 100,
@@ -92,7 +96,7 @@ export default async function HalamanCetakSaatTeduh({ searchParams }: PageProps<
     }));
   } else {
     batang = [...perTim.entries()].map(([id, t]) => {
-      const j = jumlahkan(t.kelompok);
+      const j = jumlahkan(baris.filter((b) => b.tim_id === id));
       return {
         kunci: id,
         label: `Tim ${t.nama}`,
@@ -147,12 +151,12 @@ export default async function HalamanCetakSaatTeduh({ searchParams }: PageProps<
             ) : null}
           </section>
 
-          {baris.length === 0 ? <p>Belum ada kelompok.</p> : null}
+          {tampil.length === 0 ? <p>Belum ada pelaksana saat teduh di bulan ini.</p> : null}
           {[...perTim.entries()].map(([timId, t]) => (
             <section key={timId} className="mb-5">
               <h2 className="border-b-2 border-black/30 pb-1 text-lg font-bold">Tim {t.nama}</h2>
               <div className="mb-2 mt-1">
-                <KalimatJumlah j={jumlahkan(t.kelompok)} />
+                <KalimatJumlah j={jumlahkan(baris.filter((b) => b.tim_id === timId))} />
               </div>
               {t.kelompok.map((k) => {
                 const anggota = rincian.get(k.kelompok_id) ?? [];
@@ -197,6 +201,11 @@ export default async function HalamanCetakSaatTeduh({ searchParams }: PageProps<
               })}
             </section>
           ))}
+          {tersembunyi > 0 ? (
+            <p className="mt-2 text-xs opacity-70">
+              {tersembunyi} kelompok tanpa pelaksana tidak ditampilkan (tetap dihitung dalam total).
+            </p>
+          ) : null}
         </article>
       )}
     </main>

@@ -17,7 +17,9 @@ export default async function HalamanLaporanProyek({
   searchParams,
 }: PageProps<"/admin/laporan-proyek">) {
   const { supabase } = await wajibAdmin();
-  const cak = (await searchParams).cak;
+  const sp = await searchParams;
+  const cak = sp.cak;
+  const grafik = sp.g === "pie" || sp.g === "tanpa" ? sp.g : "batang";
   const [jenis, idMentah] = (typeof cak === "string" ? cak : "semua").split(
     ":",
   );
@@ -79,6 +81,11 @@ export default async function HalamanLaporanProyek({
                 ))}
               </optgroup>
             </Pilihan>
+            <Pilihan label="Grafik" name="g" defaultValue={grafik}>
+              <option value="batang">Batang</option>
+              <option value="pie">Pie</option>
+              <option value="tanpa">Tanpa grafik</option>
+            </Pilihan>
             <Tombol type="submit">Tampilkan laporan</Tombol>
           </form>
         </Kotak>
@@ -96,6 +103,7 @@ export default async function HalamanLaporanProyek({
           namaCakupan={namaCakupan}
           cakupan={cakupan}
           cakupanId={cakupanId}
+          grafik={grafik}
         />
       ) : null}
     </main>

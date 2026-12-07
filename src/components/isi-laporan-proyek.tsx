@@ -1,4 +1,5 @@
 import { TombolPdf } from "@/app/admin/laporan/tombol-pdf";
+import { GrafikBatangTeduh, GrafikDonat } from "@/components/grafik-saat-teduh";
 import { Kotak } from "@/components/ui";
 import { TombolBukaSemua } from "@/components/tombol-buka-semua";
 import {
@@ -20,17 +21,62 @@ const WARNA: Record<KategoriProyek, string> = {
   belum_dilaporkan: "opacity-60",
 };
 
+/**
+ * Warna grafik per kategori (keputusan 74): urutan potongan selesai → sedang →
+ * belum → belum dilaporkan → tidak dikerjakan; lolos uji buta warna untuk semua
+ * pasangan yang bersebelahan (termasuk melingkar), terang dan gelap.
+ */
+const URUTAN_GRAFIK: KategoriProyek[] = ["selesai", "sedang", "belum", "belum_dilaporkan", "tidak_dikerjakan"];
+const WARNA_GRAFIK: Record<KategoriProyek, string> = {
+  selesai: "var(--kat-3)",
+  sedang: "var(--kat-4)",
+  belum: "var(--kat-1)",
+  belum_dilaporkan: "var(--kat-lain)",
+  tidak_dikerjakan: "var(--kat-2)",
+};
+
+export type GrafikProyek = "batang" | "pie" | "tanpa";
+
+/** Grafik komposisi pelaksanaan (jumlah dan persen penugasan per kategori). */
+function GrafikPelaksanaan({ h, grafik }: { h: Hitungan; grafik: GrafikProyek }) {
+  if (grafik === "tanpa" || h.total === 0) return null;
+  if (grafik === "pie") {
+    return (
+      <GrafikDonat
+        satuan="penugasan"
+        tengah={`${persenBulat(h.selesai, h.total)}%`}
+        teksTengah="selesai"
+        bagian={URUTAN_GRAFIK.map((k) => ({ kunci: k, label: KATEGORI_PROYEK[k], total: h[k], warna: WARNA_GRAFIK[k] }))}
+      />
+    );
+  }
+  return (
+    <GrafikBatangTeduh
+      skala={h.total}
+      batang={URUTAN_GRAFIK.map((k) => ({
+        kunci: k,
+        label: KATEGORI_PROYEK[k],
+        nilai: h[k],
+        teks: `${h[k]} · ${persenBulat(h[k], h.total)}%`,
+        warna: WARNA_GRAFIK[k],
+      }))}
+    />
+  );
+}
+
 /** Isi laporan pelaksanaan proyek ketaatan (keputusan 38); juga yang tercetak ke PDF. */
 export function IsiLaporanProyek({
   laporan,
   namaCakupan,
   cakupan,
   cakupanId,
+  grafik = "batang",
 }: {
   laporan: ReturnType<typeof susunLaporanProyek>;
   namaCakupan: string;
   cakupan: string;
   cakupanId: string | null;
+  grafik?: GrafikProyek;
 }) {
   return (
     <>
@@ -53,6 +99,11 @@ export function IsiLaporanProyek({
         <>
           <Kotak judul="Ringkasan">
             <Ringkasan h={laporan.total} />
+            {grafik !== "tanpa" ? (
+              <div className="mt-4">
+                <GrafikPelaksanaan h={laporan.total} grafik={grafik} />
+              </div>
+            ) : null}
           </Kotak>
 
           <Kotak judul={cakupan === "kelompok" ? "Per kelompok" : "Per tim dan kelompok"}>
