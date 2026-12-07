@@ -314,3 +314,13 @@ Daftar keputusan yang sudah disetujui pemilik proyek, sebagai pelengkap `SPESIFI
     - **Pie** = hari bersaat teduh vs belum (untuk periode berjalan, "belum" hanya sampai hari ini). **Batang** = per minggu (bulan) atau per bulan Jan–Des (tahun; ketuk bulan untuk ringkasannya).
     - Riwayat di bawahnya mengikuti periode yang dipilih.
 67. **Laporan saat teduh: persentase hari per anggota.** Di rincian per anggota (cakupan satu kelompok dan halaman Saat teduh anggota), setiap anggota menampilkan **hari bersaat teduh dari jumlah hari di bulan itu** beserta persennya (mis. "12/30 hari (40%) · 15 catatan", persen juga di sisi kanan baris), dan batang per anggota menjadi "12/30 hari · 40%". Untuk bulan berjalan ada keterangan "hari ke-x dari y". Lipatan anggota dan lipatan catatan di dalamnya memakai nama grup sendiri supaya panahnya tidak saling memengaruhi.
+
+## Diputuskan 7 Desember 2026
+
+68. **Saat Teduh: waktu selesai tidak boleh melewati waktu sekarang** (migrasi `…3200`). Tanggal + jam mulai + durasi (WIB) harus sudah lewat; mis. pukul 06.00, mulai 05.50 selama 20 menit ditolak ("05.50 + 20 menit = 06.10 belum terjadi"). Tanggal lampau bebas, tanggal yang akan datang tetap ditolak. Diperiksa aplikasi dan database (trigger `internal.jaga_saat_teduh`), juga saat mengubah. Uji akses Saat Teduh lama memakai jam 00:00 untuk catatan hari ini.
+69. **Masukan dua arah dan dikelompokkan per status** (migrasi `…3200`).
+    - **Percakapan**: tabel `masukan_balasan` (hanya lewat loket `percakapan_masukan`, `balas_masukan`, `tanggapi_masukan`). Pengirim membalas dari halaman Masukan (**Balas**); penerima dari Laporan Masukan (**Tanggapi / balas**: Status + Pesan). Pesan terlama dulu, pesan sendiri rata kanan. Balasan pertama penerima pada masukan yang belum direspon otomatis menjadi **Sedang ditangani**. Waktu pesan memakai `clock_timestamp()` supaya urutan pasti.
+    - **Selesai = percakapan ditutup** untuk kedua pihak; penerima membukanya lagi dengan mengubah status ke Sedang ditangani.
+    - **Tanpa nama tetap tanpa nama**: pesan pengirim tampil "Pengirim (tanpa nama)" bagi penerima; nama hanya terlihat oleh pengirim sendiri dan Admin. Pengirim melihat nama penerima yang membalas.
+    - Balasan lama (kolom `masukan.balasan`) dipindah menjadi pesan pertama; kolom itu tetap diisi pesan penerima terakhir untuk kecocokan.
+    - **Status "baru" tampil sebagai "Belum direspon"**. Pengirim dan penerima sama-sama melihat daftar per status (Belum direspon, Sedang ditangani, Selesai terlipat), terbaru dulu, dengan baris **Masih pending**. Penanda: "Balasan baru dari pengirim" (penerima) dan "Ada balasan" (pengirim). Jumlah di tombol Beranda = belum direspon + sedang ditangani yang pesan terakhirnya dari pengirim ("n perlu ditanggapi").

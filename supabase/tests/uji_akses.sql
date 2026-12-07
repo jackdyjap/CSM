@@ -2482,6 +2482,8 @@ select tests.periksa('Training: unggah dan hapus tercatat di log',
 
 -- =====================================================================
 -- UJI 29 · SAAT TEDUH (keputusan 58)
+-- Jam mulai catatan hari ini = 00:00 (durasi <= 30 menit) supaya waktu selesainya
+-- tidak di masa depan (keputusan 68); uji ini tidak untuk dijalankan 00:00-00:30 WIB.
 -- =====================================================================
 select tests.keluar();
 insert into tests.ids values
@@ -2530,7 +2532,7 @@ insert into public.penugasan_peran (akun_id, peran, tim_id, kelompok_id, jabatan
 select tests.masuk_sebagai('st_u_andi');
 select tests.harus_berhasil('Saat teduh: anggota mencatat saat teduhnya (tanggal bawaan hari ini)',
   $q$ insert into public.saat_teduh (id, jam_mulai, durasi_menit, versi, kitab, pasal, ayat_awal, ayat_akhir, tuntunan)
-      values (tests.id('st_andi'), '05:30', 20, 'tb', 43, 3, 1, 16, 'Kasih Allah') $q$);
+      values (tests.id('st_andi'), '00:00', 20, 'tb', 43, 3, 1, 16, 'Kasih Allah') $q$);
 select tests.periksa('Saat teduh: tanggal bawaan = hari ini (WIB) dan pemiliknya = saya',
   (select tanggal = bantu.hari_ini_wib() and akun_id = tests.id('st_u_andi')
    from public.saat_teduh where id = tests.id('st_andi')));
@@ -2539,39 +2541,39 @@ select tests.harus_berhasil('Saat teduh: tanggal lampau boleh, ayat boleh kosong
       values (bantu.hari_ini_wib() - 30, '21:00', 15, 'amd', 19, 23) $q$);
 select tests.harus_gagal('Saat teduh: tanggal yang akan datang ditolak',
   $q$ insert into public.saat_teduh (tanggal, jam_mulai, durasi_menit, versi, kitab, pasal)
-      values (bantu.hari_ini_wib() + 1, '05:00', 10, 'tb', 1, 1) $q$);
+      values (bantu.hari_ini_wib() + 1, '00:00', 10, 'tb', 1, 1) $q$);
 select tests.harus_gagal('Saat teduh: ayat sampai lebih kecil dari ayat dari ditolak',
   $q$ insert into public.saat_teduh (jam_mulai, durasi_menit, versi, kitab, pasal, ayat_awal, ayat_akhir)
-      values ('05:00', 10, 'tb', 1, 1, 5, 3) $q$);
+      values ('00:00', 10, 'tb', 1, 1, 5, 3) $q$);
 select tests.harus_gagal('Saat teduh: hanya satu ujung ayat ditolak',
   $q$ insert into public.saat_teduh (jam_mulai, durasi_menit, versi, kitab, pasal, ayat_awal)
-      values ('05:00', 10, 'tb', 1, 1, 5) $q$);
+      values ('00:00', 10, 'tb', 1, 1, 5) $q$);
 select tests.harus_gagal('Saat teduh: durasi 0 menit ditolak',
   $q$ insert into public.saat_teduh (jam_mulai, durasi_menit, versi, kitab, pasal)
-      values ('05:00', 0, 'tb', 1, 1) $q$);
+      values ('00:00', 0, 'tb', 1, 1) $q$);
 select tests.harus_gagal('Saat teduh: versi yang tidak dikenal ditolak',
   $q$ insert into public.saat_teduh (jam_mulai, durasi_menit, versi, kitab, pasal)
-      values ('05:00', 10, 'xyz', 1, 1) $q$);
+      values ('00:00', 10, 'xyz', 1, 1) $q$);
 select tests.harus_gagal('Saat teduh: kitab di luar 1-66 ditolak',
   $q$ insert into public.saat_teduh (jam_mulai, durasi_menit, versi, kitab, pasal)
-      values ('05:00', 10, 'tb', 67, 1) $q$);
+      values ('00:00', 10, 'tb', 67, 1) $q$);
 select tests.harus_berhasil('Saat teduh: mencoba mencatat atas nama akun lain',
   $q$ insert into public.saat_teduh (akun_id, jam_mulai, durasi_menit, versi, kitab, pasal)
-      values (tests.id('st_u_beni'), '06:00', 5, 'tb', 2, 1) $q$);
+      values (tests.id('st_u_beni'), '00:00', 5, 'tb', 2, 1) $q$);
 select tests.periksa('Saat teduh: catatan tetap menjadi milik saya, bukan akun lain',
   (select count(*) from public.saat_teduh where akun_id = tests.id('st_u_andi')) = 3);
 
 select tests.masuk_sebagai('st_u_beni');
 select tests.harus_berhasil('Saat teduh: anggota tim lain mencatat',
   $q$ insert into public.saat_teduh (id, jam_mulai, durasi_menit, versi, kitab, pasal)
-      values (tests.id('st_beni'), '05:00', 30, 'tb', 1, 1) $q$);
+      values (tests.id('st_beni'), '00:00', 30, 'tb', 1, 1) $q$);
 select tests.periksa('Saat teduh: anggota hanya melihat catatannya sendiri',
   (select count(*) from public.saat_teduh) = 1);
 
 select tests.masuk_sebagai('st_u_pem_a1');
 select tests.harus_berhasil('Saat teduh: pemimpin mencatat saat teduhnya sendiri',
   $q$ insert into public.saat_teduh (id, jam_mulai, durasi_menit, versi, kitab, pasal)
-      values (tests.id('st_pem'), '04:45', 25, 'tb', 45, 8) $q$);
+      values (tests.id('st_pem'), '00:00', 25, 'tb', 45, 8) $q$);
 select tests.periksa('Saat teduh: pemimpin melihat catatan anggota kelompoknya + miliknya (4), bukan tim lain',
   (select count(*) from public.saat_teduh) = 4
   and not exists (select 1 from public.saat_teduh where akun_id = tests.id('st_u_beni')));
@@ -2660,11 +2662,11 @@ insert into public.anggota (id, kelompok_id, nama_lengkap, aktif, dinonaktifkan_
 update public.akun set anggota_id = tests.id('rs_ang_cici')  where id = tests.id('rs_u_cici');
 update public.akun set anggota_id = tests.id('rs_ang_nonak') where id = tests.id('rs_u_nonak');
 insert into public.saat_teduh (akun_id, tanggal, jam_mulai, durasi_menit, versi, kitab, pasal) values
-  (tests.id('st_u_andi'),  '2025-06-03', '05:00', 10, 'tb', 1, 1),
+  (tests.id('st_u_andi'),  '2025-06-03', '00:00', 10, 'tb', 1, 1),
   (tests.id('st_u_andi'),  '2025-06-03', '21:00', 20, 'tb', 1, 2),
-  (tests.id('st_u_andi'),  '2025-06-10', '05:00', 15, 'tb', 1, 3),
-  (tests.id('st_u_andi'),  '2025-07-01', '05:00', 30, 'tb', 1, 4),
-  (tests.id('rs_u_nonak'), '2025-06-05', '05:00', 30, 'tb', 1, 1);
+  (tests.id('st_u_andi'),  '2025-06-10', '00:00', 15, 'tb', 1, 3),
+  (tests.id('st_u_andi'),  '2025-07-01', '00:00', 30, 'tb', 1, 4),
+  (tests.id('rs_u_nonak'), '2025-06-05', '00:00', 30, 'tb', 1, 1);
 
 select tests.masuk_sebagai('st_u_pem_a1');
 select tests.periksa('Ringkasan saat teduh: pemimpin hanya melihat kelompoknya',
@@ -2722,13 +2724,105 @@ select tests.keluar();
 select tests.masuk_sebagai('st_u_andi');
 select tests.harus_berhasil('Versi Alkitab: TSI, BIS, BIMK, KJV, NKJV, NLT diterima',
   $q$ insert into public.saat_teduh (jam_mulai, durasi_menit, versi, kitab, pasal) values
-      ('05:00', 10, 'tsi', 1, 1), ('05:00', 10, 'bis', 1, 1), ('05:00', 10, 'bimk', 1, 1), ('05:00', 10, 'kjv', 1, 1),
-      ('05:00', 10, 'nkjv', 1, 1), ('05:00', 10, 'nlt', 1, 1) $q$);
+      ('00:00', 10, 'tsi', 1, 1), ('00:00', 10, 'bis', 1, 1), ('00:00', 10, 'bimk', 1, 1), ('00:00', 10, 'kjv', 1, 1),
+      ('00:00', 10, 'nkjv', 1, 1), ('00:00', 10, 'nlt', 1, 1) $q$);
 select tests.harus_gagal('Versi Alkitab: versi yang tidak dikenal tetap ditolak',
-  $q$ insert into public.saat_teduh (jam_mulai, durasi_menit, versi, kitab, pasal) values ('05:00', 10, 'esv', 1, 1) $q$);
+  $q$ insert into public.saat_teduh (jam_mulai, durasi_menit, versi, kitab, pasal) values ('00:00', 10, 'esv', 1, 1) $q$);
 select tests.harus_gagal('Versi Alkitab: huruf besar ditolak (disimpan huruf kecil)',
-  $q$ insert into public.saat_teduh (jam_mulai, durasi_menit, versi, kitab, pasal) values ('05:00', 10, 'KJV', 1, 1) $q$);
+  $q$ insert into public.saat_teduh (jam_mulai, durasi_menit, versi, kitab, pasal) values ('00:00', 10, 'KJV', 1, 1) $q$);
 select tests.keluar();
+
+
+-- =====================================================================
+-- UJI 32 · SAAT TEDUH TIDAK MELEWATI WAKTU SEKARANG (keputusan 68)
+--          dan MASUKAN DUA ARAH (keputusan 69)
+-- =====================================================================
+select tests.masuk_sebagai('st_u_andi');
+select tests.harus_gagal('Saat teduh: waktu selesai di masa depan ditolak (mulai 10 menit lalu, durasi 30)',
+  $q$ insert into public.saat_teduh (tanggal, jam_mulai, durasi_menit, versi, kitab, pasal)
+      values (((now() at time zone 'Asia/Jakarta') - interval '10 minutes')::date,
+              ((now() at time zone 'Asia/Jakarta') - interval '10 minutes')::time, 30, 'tb', 1, 1) $q$);
+select tests.harus_berhasil('Saat teduh: waktu selesai sebelum sekarang boleh (mulai 2 jam lalu, durasi 30)',
+  $q$ insert into public.saat_teduh (tanggal, jam_mulai, durasi_menit, versi, kitab, pasal)
+      values (((now() at time zone 'Asia/Jakarta') - interval '2 hours')::date,
+              ((now() at time zone 'Asia/Jakarta') - interval '2 hours')::time, 30, 'tb', 1, 1) $q$);
+select tests.harus_berhasil('Saat teduh: tanggal lampau tetap bebas jamnya (kemarin 23:50, 30 menit)',
+  $q$ insert into public.saat_teduh (tanggal, jam_mulai, durasi_menit, versi, kitab, pasal)
+      values (bantu.hari_ini_wib() - 2, '23:50', 30, 'tb', 1, 1) $q$);
+select tests.harus_gagal('Saat teduh: mengubah jam sehingga selesai di masa depan ditolak',
+  $q$ update public.saat_teduh
+        set tanggal = bantu.hari_ini_wib(), jam_mulai = '23:59', durasi_menit = 600
+      where akun_id = tests.id('st_u_andi') and tanggal = bantu.hari_ini_wib() - 2 $q$);
+
+-- Masukan dua arah: Andi (anggota Kelompok Teduh A1) -> pemimpinnya, tanpa nama.
+select tests.harus_berhasil('Masukan 2 arah: Andi mengirim masukan tanpa nama ke pemimpinnya',
+  $q$ select tests.simpan('md1', public.kirim_masukan('pemimpin', tests.id('st_kel_a1'), 'usulan',
+        'Jam pertemuan', 'Bisa dimajukan?', true)::text) $q$);
+select tests.harus_gagal('Masukan 2 arah: membaca tabel percakapan langsung ditolak',
+  $q$ select * from public.masukan_balasan $q$);
+
+select tests.masuk_sebagai('st_u_pem_a1');
+select tests.harus_berhasil('Masukan 2 arah: pemimpin membalas dengan status Belum direspon',
+  $q$ select public.tanggapi_masukan((select teks::uuid from tests.nilai where nama = 'md1'), 'baru', 'Kami bahas dulu.') $q$);
+select tests.periksa('Masukan 2 arah: balasan pertama otomatis menjadi Sedang ditangani',
+  (select status = 'ditangani' from public.masukan_masuk() where id = (select teks::uuid from tests.nilai where nama = 'md1')));
+
+select tests.masuk_sebagai('st_u_andi');
+select tests.periksa('Masukan 2 arah: pengirim melihat balasan pemimpin beserta namanya',
+  (select count(*) = 1 and bool_and(not dari_pengirim and penulis_nama is not null and not milik_saya)
+   from public.percakapan_masukan(array[(select teks::uuid from tests.nilai where nama = 'md1')])));
+select tests.harus_berhasil('Masukan 2 arah: pengirim membalas',
+  $q$ select public.balas_masukan((select teks::uuid from tests.nilai where nama = 'md1'), 'Terima kasih, ditunggu.') $q$);
+select tests.harus_gagal('Masukan 2 arah: balasan kosong ditolak',
+  $q$ select public.balas_masukan((select teks::uuid from tests.nilai where nama = 'md1'), '   ') $q$);
+select tests.periksa('Masukan 2 arah: pengirim melihat namanya sendiri pada balasannya',
+  (select penulis_nama is not null and milik_saya
+   from public.percakapan_masukan(array[(select teks::uuid from tests.nilai where nama = 'md1')]) where dari_pengirim));
+
+select tests.masuk_sebagai('st_u_pem_a1');
+select tests.periksa('Masukan 2 arah: pemimpin melihat 2 pesan; nama pengirim tanpa nama tersembunyi',
+  (select count(*) = 2 from public.percakapan_masukan(array[(select teks::uuid from tests.nilai where nama = 'md1')]))
+  and (select penulis_nama is null
+       from public.percakapan_masukan(array[(select teks::uuid from tests.nilai where nama = 'md1')]) where dari_pengirim));
+select tests.periksa('Masukan 2 arah: pesan terakhir dari pengirim dihitung perlu ditanggapi',
+  public.jumlah_masukan_baru() >= 1);
+select tests.harus_gagal('Masukan 2 arah: pemimpin tidak bisa memakai loket balas milik pengirim',
+  $q$ select public.balas_masukan((select teks::uuid from tests.nilai where nama = 'md1'), 'x') $q$);
+select tests.harus_berhasil('Masukan 2 arah: pemimpin menutup dengan status Selesai dan pesan penutup',
+  $q$ select public.tanggapi_masukan((select teks::uuid from tests.nilai where nama = 'md1'), 'selesai', 'Sudah dimajukan.') $q$);
+select tests.harus_gagal('Masukan 2 arah: setelah Selesai, pemimpin tidak bisa membalas tanpa membuka lagi',
+  $q$ select public.tanggapi_masukan((select teks::uuid from tests.nilai where nama = 'md1'), 'selesai', 'Tambahan') $q$);
+
+select tests.masuk_sebagai('st_u_andi');
+select tests.harus_gagal('Masukan 2 arah: setelah Selesai, pengirim tidak bisa membalas',
+  $q$ select public.balas_masukan((select teks::uuid from tests.nilai where nama = 'md1'), 'Satu lagi') $q$);
+
+select tests.masuk_sebagai('st_u_pem_a1');
+select tests.harus_berhasil('Masukan 2 arah: pemimpin membuka lagi (Sedang ditangani)',
+  $q$ select public.tanggapi_masukan((select teks::uuid from tests.nilai where nama = 'md1'), 'ditangani', null) $q$);
+select tests.masuk_sebagai('st_u_andi');
+select tests.harus_berhasil('Masukan 2 arah: setelah dibuka lagi, pengirim bisa membalas',
+  $q$ select public.balas_masukan((select teks::uuid from tests.nilai where nama = 'md1'), 'Satu lagi') $q$);
+
+select tests.masuk_sebagai('st_u_pem_a2');
+select tests.periksa('Masukan 2 arah: pemimpin kelompok lain tidak melihat percakapan',
+  (select count(*) from public.percakapan_masukan(array[(select teks::uuid from tests.nilai where nama = 'md1')])) = 0);
+select tests.harus_gagal('Masukan 2 arah: pemimpin kelompok lain tidak bisa menanggapi',
+  $q$ select public.tanggapi_masukan((select teks::uuid from tests.nilai where nama = 'md1'), 'ditangani', 'x') $q$);
+select tests.masuk_sebagai('st_u_kosong');
+select tests.harus_gagal('Masukan 2 arah: akun lain tidak bisa membalas masukan orang lain',
+  $q$ select public.balas_masukan((select teks::uuid from tests.nilai where nama = 'md1'), 'x') $q$);
+
+select tests.masuk_sebagai('admin');
+select tests.periksa('Masukan 2 arah: Admin melihat semua pesan dan nama pengirim tanpa nama',
+  (select count(*) = 4 and bool_and(penulis_nama is not null)
+   from public.percakapan_masukan(array[(select teks::uuid from tests.nilai where nama = 'md1')])));
+select tests.masuk_sebagai_tamu();
+select tests.harus_gagal('Masukan 2 arah: tamu tidak bisa membaca percakapan',
+  $q$ select * from public.percakapan_masukan(array[(select teks::uuid from tests.nilai where nama = 'md1')]) $q$);
+select tests.keluar();
+select tests.periksa('Masukan 2 arah: balasan tercatat di log',
+  exists (select 1 from public.log_aktivitas where tindakan = 'balas_masukan'));
 
 
 -- =====================================================================

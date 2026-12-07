@@ -3,15 +3,18 @@ import { FormAksi } from "@/components/form-aksi";
 import { GrafikBatangTeduh, GrafikDonat } from "@/components/grafik-saat-teduh";
 import { bacaGrafik, FormLaporanTeduh } from "@/components/laporan-saat-teduh";
 import { LabelStatus } from "@/components/masukan";
+import { InfoPending, PercakapanMasukan } from "@/components/percakapan-masukan";
 import { IsianPanjang, Judul, Kotak, Lipatan, Pilihan, TautanTombol } from "@/components/ui";
 import { tanggapiMasukan } from "@/lib/aksi-masukan";
 import { waktuWib } from "@/lib/format";
 import {
   JENIS_MASUKAN,
   PANJANG_ISI_MAKS,
+  pesanPerMasukan,
   STATUS_MASUKAN,
   TUJUAN_MASUKAN,
   type JenisMasukan,
+  type PesanMasukan,
   type StatusMasukan,
   type TujuanMasukan,
 } from "@/lib/masukan";
@@ -68,6 +71,10 @@ export default async function HalamanMasukanMasuk({ searchParams }: PageProps<"/
   const tujuan = typeof sp.untuk === "string" && tujuanAda.includes(sp.untuk as TujuanMasukan) ? (sp.untuk as TujuanMasukan) : null;
   const semua = tujuan ? seluruh.filter((m) => m.tujuan === tujuan) : seluruh;
   const labelTujuan = tujuan ? ` · untuk ${TUJUAN_MASUKAN[tujuan]}` : "";
+  const { data: dataPesan } = semua.length
+    ? await supabase.rpc("percakapan_masukan", { p_ids: semua.map((m) => m.id) })
+    : { data: [] };
+  const perMasukan = pesanPerMasukan((dataPesan ?? []) as PesanMasukan[]);
 
   const diBulan = semua.filter((m) => bulanWib(m.dibuat_pada) === bulan);
   const hitung = Object.fromEntries(
@@ -147,6 +154,10 @@ export default async function HalamanMasukanMasuk({ searchParams }: PageProps<"/
         </p>
       </Kotak>
 
+      <InfoPending
+        belum={semua.filter((m) => m.status === "baru").length}
+        ditangani={semua.filter((m) => m.status === "ditangani").length}
+      />
       <p className="mb-2 text-sm opacity-70">
         {tujuan ? `Masukan untuk ${TUJUAN_MASUKAN[tujuan]}` : "Semua masukan"} ({semua.length}), terbaru dulu. Ketuk judul untuk rincian dan tanggapan.
       </p>
@@ -169,7 +180,7 @@ export default async function HalamanMasukanMasuk({ searchParams }: PageProps<"/
             ) : (
               <ul className="mt-2 divide-y divide-black/10 dark:divide-white/10">
                 {daftar.map((m) => (
-                  <ButirMasukan key={m.id} m={m} />
+                  <ButirMasukan key={m.id} m={m} pesan={perMasukan.get(m.id) ?? []} />
                 ))}
               </ul>
             )}
@@ -180,7 +191,8 @@ export default async function HalamanMasukanMasuk({ searchParams }: PageProps<"/
   );
 }
 
-function ButirMasukan({ m }: { m: MasukanMasuk }) {
+function ButirMasukan({ m, pesan }: { m: MasukanMasuk; pesan: PesanMasukan[] }) {
+  const menunggu = m.status === "ditangani" && pesan.length > 0 && pesan[pesan.length - 1].dari_pengirim;
   return (
     <li>
       <details className="group/butir">
@@ -191,6 +203,11 @@ function ButirMasukan({ m }: { m: MasukanMasuk }) {
               {JENIS_MASUKAN[m.jenis]} · {waktuWib(m.dibuat_pada)}
             </span>
           </span>
+          {menunggu ? (
+            <span className="rounded-md border border-amber-700/50 px-2 py-0.5 text-xs font-semibold text-amber-800 dark:text-amber-300">
+              Balasan baru dari pengirim
+            </span>
+          ) : null}
           <span className="text-sm opacity-60" aria-hidden>
             <span className="group-open/butir:hidden">▾</span>
             <span className="hidden group-open/butir:inline">▴</span>
@@ -215,16 +232,13 @@ function ButirMasukan({ m }: { m: MasukanMasuk }) {
             {m.tujuan !== "pemimpin" && m.kelompok_nama ? ` · kelompok ${m.kelompok_nama}` : ""}
           </p>
           <p className="text-sm whitespace-pre-line">{m.isi}</p>
-          {m.balasan ? (
-            <div className="rounded-lg bg-black/5 p-2 text-sm dark:bg-white/10">
-              <p className="text-xs font-semibold opacity-70">
-                Balasan{m.dibalas_oleh_nama ? ` dari ${m.dibalas_oleh_nama}` : ""}
-                {m.dibalas_pada ? ` · ${waktuWib(m.dibalas_pada)}` : ""}
-              </p>
-              <p className="whitespace-pre-line">{m.balasan}</p>
-            </div>
+          <PercakapanMasukan pesan={pesan} />
+          {m.status === "selesai" ? (
+            <p className="text-xs opacity-70">
+              Selesai: percakapan ditutup. Ubah status ke Sedang ditangani untuk membalas lagi.
+            </p>
           ) : null}
-          <Lipatan judul={m.balasan ? "Ubah tanggapan" : "Tanggapi"}>
+          <Lipatan judul={m.status === "selesai" ? "Ubah status" : "Tanggapi / balas"}>
             <FormAksi aksi={tanggapiMasukan.bind(null, m.id)} tombol="Simpan tanggapan" tanpaReset kembali="/beranda">
               <Pilihan label="Status" name="status" defaultValue={m.status === "baru" ? "ditangani" : m.status}>
                 {Object.entries(STATUS_MASUKAN).map(([k, v]) => (
@@ -234,7 +248,7 @@ function ButirMasukan({ m }: { m: MasukanMasuk }) {
                 ))}
               </Pilihan>
               <IsianPanjang
-                label="Balasan untuk pengirim (boleh kosong)"
+                label={m.status === "selesai" ? "Pesan (isi hanya bila status diubah)" : "Pesan untuk pengirim (boleh kosong)"}
                 name="balasan"
                 rows={4}
                 maxLength={PANJANG_ISI_MAKS}

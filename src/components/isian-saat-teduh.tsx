@@ -37,7 +37,7 @@ export function IsianSaatTeduh({ awal, hariIni }: { awal?: CatatanSaatTeduh; har
         defaultValue={awal?.tanggal ?? hariIni}
         max={hariIni}
         required
-        keterangan="Boleh tanggal lampau, tidak boleh tanggal yang akan datang."
+        keterangan="Boleh tanggal lampau, tidak boleh tanggal yang akan datang. Jam mulai + durasi tidak boleh melewati jam sekarang."
       />
       <div className="grid grid-cols-2 gap-3">
         <Isian label="Jam mulai" name="jam_mulai" type="time" defaultValue={awal?.jam_mulai.slice(0, 5)} required />
