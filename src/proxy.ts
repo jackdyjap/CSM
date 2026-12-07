@@ -2,8 +2,9 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 // Halaman yang boleh dibuka tanpa login.
+// /pasang = halaman memasang aplikasi di layar utama HP (keputusan 72).
 // /api/tugas/ = tugas terjadwal Vercel Cron; dilindungi kunci CRON_SECRET di rutenya sendiri.
-const HALAMAN_PUBLIK = ["/masuk", "/lupa-sandi", "/undangan/", "/atur-ulang/", "/api/tugas/"];
+const HALAMAN_PUBLIK = ["/masuk", "/lupa-sandi", "/undangan/", "/atur-ulang/", "/api/tugas/", "/pasang"];
 
 /**
  * Berjalan sebelum setiap halaman dibuka:
