@@ -1,3 +1,4 @@
+import { CalendarCheck } from "lucide-react";
 import { redirect } from "next/navigation";
 import { BuktiPersembahan, type BarisBukti } from "@/components/bukti-persembahan";
 import { DaftarHadir, type BarisHadir } from "@/components/daftar-hadir";
@@ -76,7 +77,7 @@ export default async function HalamanPertemuan({ params }: PageProps<"/kelompok/
       .sort((a, b) => a.nama.localeCompare(b.nama, "id"));
     return (
       <main>
-        <Judul kecil={`${kelompok.nama} · baca saja`}>{judul}</Judul>
+        <Judul ikon={CalendarCheck} kecil={`${kelompok.nama} · baca saja`}>{judul}</Judul>
         <div className="mb-4">
           <TautanTombol href={`/kelompok/${id}/pertemuan`}>← Daftar pertemuan</TautanTombol>
         </div>
@@ -118,7 +119,7 @@ export default async function HalamanPertemuan({ params }: PageProps<"/kelompok/
 
   return (
     <main>
-      <Judul kecil={kelompok.nama}>{judul}</Judul>
+      <Judul ikon={CalendarCheck} kecil={kelompok.nama}>{judul}</Judul>
       <div className="mb-4">
         <TautanTombol href={`/kelompok/${id}/pertemuan`}>← Daftar pertemuan</TautanTombol>
       </div>

@@ -1,3 +1,4 @@
+import { HeartHandshake } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Judul, Kotak, TautanTombol } from "@/components/ui";
@@ -32,7 +33,7 @@ export default async function HalamanTindakLanjut({ params }: PageProps<"/kelomp
 
   return (
     <main>
-      <Judul kecil={kelompok.nama}>Tindak lanjut</Judul>
+      <Judul ikon={HeartHandshake} kecil={kelompok.nama}>Tindak lanjut</Judul>
       <div className="mb-4">
         <TautanTombol href={`/kelompok/${id}`}>← Kelompok</TautanTombol>
       </div>

@@ -1,3 +1,4 @@
+import { GraduationCap } from "lucide-react";
 import { ButirTraining } from "@/components/butir-training";
 import { FormAksi } from "@/components/form-aksi";
 import { IsianPeruntukan } from "@/components/isian-peruntukan";
@@ -17,7 +18,7 @@ export default async function HalamanAdminTraining() {
 
   return (
     <main>
-      <Judul kecil="Admin">Bahan training</Judul>
+      <Judul ikon={GraduationCap} kecil="Admin">Bahan training</Judul>
       <div className="mb-4 flex flex-wrap gap-2">
         <TautanTombol href="/beranda">← Beranda</TautanTombol>
       </div>

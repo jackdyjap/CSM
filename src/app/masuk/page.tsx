@@ -1,3 +1,4 @@
+import { LogIn } from "lucide-react";
 import { redirect } from "next/navigation";
 import { Judul, Kotak, Pesan } from "@/components/ui";
 import { ambilPeranSaya } from "@/lib/sesi";
@@ -18,7 +19,7 @@ export default async function HalamanMasuk({ searchParams }: PageProps<"/masuk">
 
   return (
     <main>
-      <Judul kecil="Absensi kelompok kecil">Masuk</Judul>
+      <Judul ikon={LogIn} kecil="Absensi kelompok kecil">Masuk</Judul>
       <Kotak>
         {teksPesan ? <Pesan jenis="sukses">{teksPesan}</Pesan> : null}
         {tujuan.startsWith("/hadir") ? (

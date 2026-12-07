@@ -75,7 +75,7 @@ export async function DaftarBahan({
                         href={urlBuka}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-11 items-center rounded-lg bg-utama px-4 py-2 font-medium text-white hover:opacity-90 dark:text-black"
+                        className="inline-flex min-h-11 items-center rounded-xl bg-utama px-4 py-2 font-semibold text-di-utama shadow-sm shadow-utama/30 hover:brightness-110"
                       >
                         Buka PDF
                       </a>

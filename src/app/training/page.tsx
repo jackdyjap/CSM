@@ -1,3 +1,4 @@
+import { GraduationCap } from "lucide-react";
 import { ButirTraining } from "@/components/butir-training";
 import { SaringCari } from "@/components/saring-cari";
 import { Judul, Kotak, Pesan, TautanTombol } from "@/components/ui";
@@ -13,7 +14,7 @@ export default async function HalamanTraining() {
 
   return (
     <main>
-      <Judul>Bahan training</Judul>
+      <Judul ikon={GraduationCap}>Bahan training</Judul>
       <div className="mb-4">
         <TautanTombol href="/beranda">← Beranda</TautanTombol>
       </div>

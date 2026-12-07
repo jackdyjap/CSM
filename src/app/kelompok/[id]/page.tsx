@@ -1,3 +1,4 @@
+import { Users } from "lucide-react";
 import { redirect } from "next/navigation";
 import { FormAksi } from "@/components/form-aksi";
 import { LabelKelengkapan } from "@/components/profil";
@@ -71,7 +72,7 @@ export default async function HalamanKelompok({ params, searchParams }: PageProp
 
   return (
     <main>
-      <Judul kecil={`${kelompok.sebagai} · ${kelompok.tim_nama}`}>
+      <Judul ikon={Users} kecil={`${kelompok.sebagai} · ${kelompok.tim_nama}`}>
         {kelompok.nama}
       </Judul>
       <div className="mb-4">

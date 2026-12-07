@@ -1,3 +1,4 @@
+import { BookOpen } from "lucide-react";
 import { redirect } from "next/navigation";
 import { bacaGrafik, FormLaporanTeduh, LaporanAnggota } from "@/components/laporan-saat-teduh";
 import { Judul, TautanTombol } from "@/components/ui";
@@ -19,7 +20,7 @@ export default async function HalamanSaatTeduhKelompok({ params, searchParams }:
 
   return (
     <main>
-      <Judul kecil={`${kelompok.sebagai} · ${kelompok.tim_nama}`}>Saat teduh · {kelompok.nama}</Judul>
+      <Judul ikon={BookOpen} kecil={`${kelompok.sebagai} · ${kelompok.tim_nama}`}>Saat teduh · {kelompok.nama}</Judul>
       <div className="mb-4 flex flex-wrap gap-2">
         <TautanTombol href={`/kelompok/${id}`}>← Kelompok</TautanTombol>
         <TautanTombol href={`/laporan-saat-teduh/cetak?bulan=${bulan}&g=${grafik}&cak=kelompok:${id}`}>

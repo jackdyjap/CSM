@@ -1,3 +1,4 @@
+import { Shield } from "lucide-react";
 import { notFound } from "next/navigation";
 import { FormAksi } from "@/components/form-aksi";
 import { FormBeriPeran } from "@/components/form-beri-peran";
@@ -28,7 +29,7 @@ export default async function HalamanDetailAkun({ params }: PageProps<"/admin/ak
 
   return (
     <main>
-      <Judul kecil={a.login ?? "Akun"}>{a.nama_tampilan}</Judul>
+      <Judul ikon={Shield} kecil={a.login ?? "Akun"}>{a.nama_tampilan}</Judul>
       <div className="mb-4">
         <TautanTombol href="/admin/akun">← Daftar akun</TautanTombol>
       </div>

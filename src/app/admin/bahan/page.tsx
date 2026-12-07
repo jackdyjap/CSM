@@ -1,3 +1,4 @@
+import { FileText } from "lucide-react";
 import { DaftarBahan } from "@/components/daftar-bahan";
 import { Judul, Kotak, Lipatan, TautanTombol } from "@/components/ui";
 import { UnggahBahan } from "@/components/unggah-bahan";
@@ -19,7 +20,7 @@ export default async function HalamanKelolaBahan() {
 
   return (
     <main>
-      <Judul kecil="Admin">Bahan diskusi</Judul>
+      <Judul ikon={FileText} kecil="Admin">Bahan diskusi</Judul>
       <div className="mb-4 flex flex-wrap gap-2">
         <TautanTombol href="/beranda">← Beranda</TautanTombol>
       </div>

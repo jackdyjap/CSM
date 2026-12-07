@@ -44,7 +44,7 @@ export function FormAlasan({
               onClick={() => setAlasan(alasan === k ? "" : k)}
               className={`min-h-10 rounded-full border px-3 text-sm ${
                 alasan === k
-                  ? "border-utama bg-utama text-white dark:text-black"
+                  ? "border-utama bg-utama text-di-utama"
                   : "border-black/15 hover:bg-black/5 dark:border-white/20 dark:hover:bg-white/10"
               }`}
             >

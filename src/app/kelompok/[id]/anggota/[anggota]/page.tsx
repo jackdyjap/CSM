@@ -1,3 +1,4 @@
+import { UserRound } from "lucide-react";
 import { redirect } from "next/navigation";
 import { CatatanKhusus } from "@/components/catatan-khusus";
 import { KotakDataJemaat } from "@/components/data-jemaat";
@@ -20,7 +21,7 @@ export default async function HalamanAnggota({ params }: PageProps<"/kelompok/[i
   if (galat) {
     return (
       <main>
-        <Judul>Profil anggota</Judul>
+        <Judul ikon={UserRound}>Profil anggota</Judul>
         <Pesan jenis="galat">{galat}</Pesan>
         <TautanTombol href={`/kelompok/${id}`}>← Kembali</TautanTombol>
       </main>
@@ -53,7 +54,7 @@ export default async function HalamanAnggota({ params }: PageProps<"/kelompok/[i
 
   return (
     <main>
-      <Judul kecil={profil.aktif ? kelompok?.nama : `${kelompok?.nama ?? ""} · tidak aktif`}>
+      <Judul ikon={UserRound} kecil={profil.aktif ? kelompok?.nama : `${kelompok?.nama ?? ""} · tidak aktif`}>
         {profil.nama_lengkap}
       </Judul>
       <div className="mb-4">

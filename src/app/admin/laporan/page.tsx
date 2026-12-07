@@ -1,3 +1,4 @@
+import { ChartColumn } from "lucide-react";
 import { GrafikBatang } from "@/components/grafik-batang";
 import { GrafikPie } from "@/components/grafik-pie";
 import { TabelSilang } from "@/components/tabel-silang";
@@ -30,7 +31,7 @@ export default async function HalamanLaporan({ searchParams }: PageProps<"/admin
   return (
     <main className="laporan">
       <div className="jangan-cetak">
-        <Judul kecil="Admin">Laporan demografi</Judul>
+        <Judul ikon={ChartColumn} kecil="Admin">Laporan demografi</Judul>
         <div className="mb-4 flex flex-wrap gap-2">
           <TautanTombol href="/beranda">← Beranda</TautanTombol>
           <TautanTombol href="/admin">Tim &amp; kelompok</TautanTombol>
@@ -155,7 +156,7 @@ function TombolEkspor({ p }: { p: PilihanLaporan }) {
     <div className="jangan-cetak mb-6 flex flex-wrap items-center gap-2">
       <a
         href={`/admin/laporan/ekspor?${parameterAlamat(p)}`}
-        className="inline-flex min-h-11 items-center rounded-lg bg-utama px-4 py-2 font-medium text-white hover:opacity-90 dark:text-black"
+        className="inline-flex min-h-11 items-center rounded-xl bg-utama px-4 py-2 font-semibold text-di-utama shadow-sm shadow-utama/30 hover:brightness-110"
       >
         Unduh Excel (.xlsx)
       </a>

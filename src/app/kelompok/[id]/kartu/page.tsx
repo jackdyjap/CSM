@@ -1,3 +1,4 @@
+import { QrCode } from "lucide-react";
 import { redirect } from "next/navigation";
 import { KartuAnggota } from "@/components/kartu-anggota";
 import { TombolCetak } from "@/components/tombol-cetak";
@@ -34,7 +35,7 @@ export default async function HalamanKartu({ params, searchParams }: PageProps<"
   return (
     <main>
       <div className="jangan-cetak">
-        <Judul kecil={kelompok.nama}>Cetak kartu anggota</Judul>
+        <Judul ikon={QrCode} kecil={kelompok.nama}>Cetak kartu anggota</Judul>
         <div className="mb-4 flex flex-wrap gap-2">
           <TautanTombol href={typeof satu === "string" ? `/kelompok/${id}/anggota/${satu}` : `/kelompok/${id}`}>
             ← Kembali

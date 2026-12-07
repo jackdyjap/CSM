@@ -1,3 +1,4 @@
+import { Shield } from "lucide-react";
 import { DaftarAkun } from "@/components/daftar-akun";
 import { FormBeriPeran } from "@/components/form-beri-peran";
 import { FormBuatAkun } from "@/components/form-buat-akun";
@@ -21,7 +22,7 @@ export default async function HalamanAkun({ searchParams }: PageProps<"/admin/ak
 
   return (
     <main>
-      <Judul kecil="Admin">Akun &amp; peran</Judul>
+      <Judul ikon={Shield} kecil="Admin">Akun &amp; peran</Judul>
       <div className="mb-4 flex gap-2">
         <TautanTombol href="/beranda">← Beranda</TautanTombol>
         <TautanTombol href="/admin">Tim &amp; kelompok</TautanTombol>

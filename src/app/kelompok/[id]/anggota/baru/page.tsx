@@ -1,3 +1,4 @@
+import { UserPlus } from "lucide-react";
 import { redirect } from "next/navigation";
 import { FormAksi } from "@/components/form-aksi";
 import { PenjelasanData } from "@/components/profil";
@@ -13,7 +14,7 @@ export default async function HalamanTambahAnggota({ params }: PageProps<"/kelom
 
   return (
     <main>
-      <Judul kecil={kelompok.nama}>Tambah anggota</Judul>
+      <Judul ikon={UserPlus} kecil={kelompok.nama}>Tambah anggota</Judul>
       <div className="mb-4">
         <TautanTombol href={`/kelompok/${id}`}>← Kembali</TautanTombol>
       </div>

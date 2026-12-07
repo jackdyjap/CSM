@@ -12,6 +12,7 @@
     "@supabase/ssr": "0.12.7",
     "@supabase/supabase-js": "2.118.0",
     "exceljs": "4.4.0",
+    "lucide-react": "1.74.0",
     "next": "16.4.6",
     "pdfjs-dist": "4.10.38",
     "qr-scanner": "1.4.2",

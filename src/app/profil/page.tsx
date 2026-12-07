@@ -1,3 +1,4 @@
+import { UserRound } from "lucide-react";
 import { redirect } from "next/navigation";
 import { KotakNama, KotakSandi, KotakSelesai, ProfilStafUbah } from "@/components/atur-akun";
 import { KotakKartu } from "@/components/kotak-kartu";
@@ -45,7 +46,7 @@ export default async function HalamanAturProfil() {
   if (!peran.anggota) {
     return (
       <main>
-        <Judul kecil={peran.login ?? undefined}>Atur profil</Judul>
+        <Judul ikon={UserRound} kecil={peran.login ?? undefined}>Atur profil</Judul>
         {awal ? (
           tombolKeluar
         ) : (
@@ -68,7 +69,7 @@ export default async function HalamanAturProfil() {
   if (galat) {
     return (
       <main>
-        <Judul>Profil saya</Judul>
+        <Judul ikon={UserRound}>Profil saya</Judul>
         <Pesan jenis="galat">{galat}</Pesan>
         <TautanTombol href="/beranda">← Beranda</TautanTombol>
       </main>
@@ -78,7 +79,7 @@ export default async function HalamanAturProfil() {
 
   return (
     <main>
-      <Judul kecil={`Anggota ${peran.anggota.kelompok_nama}`}>{awal ? "Atur profil" : "Profil saya"}</Judul>
+      <Judul ikon={UserRound} kecil={`Anggota ${peran.anggota.kelompok_nama}`}>{awal ? "Atur profil" : "Profil saya"}</Judul>
       {awal ? (
         tombolKeluar
       ) : (

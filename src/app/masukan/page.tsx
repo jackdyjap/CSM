@@ -1,3 +1,4 @@
+import { MessageCircle } from "lucide-react";
 import { FormAksi } from "@/components/form-aksi";
 import { LabelStatus } from "@/components/masukan";
 import { InfoPending, PercakapanMasukan } from "@/components/percakapan-masukan";
@@ -52,7 +53,7 @@ export default async function HalamanMasukan() {
 
   return (
     <main>
-      <Judul>Masukan</Judul>
+      <Judul ikon={MessageCircle}>Masukan</Judul>
       <div className="mb-4 flex flex-wrap gap-2">
         <TautanTombol href="/beranda">← Beranda</TautanTombol>
         {bisaMenerima ? <TautanTombol href="/masukan/masuk">Laporan Masukan →</TautanTombol> : null}
@@ -114,7 +115,7 @@ export default async function HalamanMasukan() {
               <details
                 key={st}
                 open={st !== "selesai"}
-                className="group/kel mb-4 rounded-xl border border-black/10 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-white/5"
+                className="group/kel mb-4 rounded-2xl border border-black/5 bg-kartu p-4 shadow-[0_2px_10px_rgba(15,23,42,0.07)] dark:border-white/10"
               >
                 <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-lg font-semibold [&::-webkit-details-marker]:hidden">
                   <span className="flex-1">

@@ -1,3 +1,4 @@
+import { ClipboardCheck } from "lucide-react";
 import { FormAksi } from "@/components/form-aksi";
 import { IsianLaporProyek } from "@/components/isian-lapor-proyek";
 import { LaporanProyek } from "@/components/laporan-proyek";
@@ -40,6 +41,8 @@ export async function KotakProyekSaya({ supabase, beranda = false }: { supabase:
 
   return (
     <Kotak
+      fitur="ungu"
+      ikon={ClipboardCheck}
       judul={
         beranda
           ? `Proyek ketaatan${jumlahBaru ? ` · ${jumlahBaru} baru` : ""}`
@@ -60,7 +63,7 @@ export async function KotakProyekSaya({ supabase, beranda = false }: { supabase:
               <p className="font-semibold">
                 {p.judul}
                 {!p.diubah_pada ? (
-                  <span className="ml-2 rounded-md bg-utama px-1.5 py-0.5 text-xs font-semibold text-white dark:text-black">
+                  <span className="ml-2 rounded-md bg-utama px-1.5 py-0.5 text-xs font-semibold text-di-utama">
                     Baru
                   </span>
                 ) : null}
