@@ -1,3 +1,4 @@
+import { UserPlus } from "lucide-react";
 import { redirect } from "next/navigation";
 import { FormAksi } from "@/components/form-aksi";
 import { Isian, Judul, Kotak, Pesan, TautanTombol, Tombol } from "@/components/ui";
@@ -28,7 +29,7 @@ export default async function HalamanMasukkanAkun({ params, searchParams }: Page
 
   return (
     <main>
-      <Judul kecil={kelompok.nama}>Masukkan akun yang sudah ada</Judul>
+      <Judul ikon={UserPlus} kecil={kelompok.nama}>Masukkan akun yang sudah ada</Judul>
       <div className="mb-4">
         <TautanTombol href={`/kelompok/${id}`}>← Kembali</TautanTombol>
       </div>

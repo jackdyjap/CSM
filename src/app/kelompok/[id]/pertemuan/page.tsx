@@ -1,3 +1,4 @@
+import { CalendarCheck } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { FormAksi } from "@/components/form-aksi";
@@ -34,7 +35,7 @@ export default async function HalamanDaftarPertemuan({ params }: PageProps<"/kel
 
   return (
     <main>
-      <Judul kecil={kelompok.nama}>Pertemuan &amp; absensi</Judul>
+      <Judul ikon={CalendarCheck} kecil={kelompok.nama}>Pertemuan &amp; absensi</Judul>
       <div className="mb-4">
         <TautanTombol href={`/kelompok/${id}`}>← Kelompok</TautanTombol>
       </div>

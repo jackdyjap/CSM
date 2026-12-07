@@ -1,3 +1,4 @@
+import { BookOpen } from "lucide-react";
 import { redirect } from "next/navigation";
 import { FormAksi } from "@/components/form-aksi";
 import { IsianSaatTeduh } from "@/components/isian-saat-teduh";
@@ -21,7 +22,7 @@ export default async function HalamanUbahSaatTeduh({ params }: PageProps<"/saat-
 
   return (
     <main>
-      <Judul>Ubah catatan saat teduh</Judul>
+      <Judul ikon={BookOpen}>Ubah catatan saat teduh</Judul>
       <div className="mb-4">
         <TautanTombol href="/saat-teduh">← Saat Teduh</TautanTombol>
       </div>

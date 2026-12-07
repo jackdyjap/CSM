@@ -1,3 +1,4 @@
+import { GraduationCap } from "lucide-react";
 import { notFound } from "next/navigation";
 import { PenampilPdf } from "@/components/penampil-pdf";
 import { Judul, Kotak, Pesan, TautanTombol } from "@/components/ui";
@@ -18,7 +19,7 @@ export default async function HalamanBukaTraining({ params }: PageProps<"/traini
   if (error) {
     return (
       <main>
-        <Judul>Bahan training</Judul>
+        <Judul ikon={GraduationCap}>Bahan training</Judul>
         <Pesan jenis="galat">{pesanBacaGagal(error, "Bahan training")}</Pesan>
         <TautanTombol href={kembali}>← Kembali</TautanTombol>
       </main>
@@ -34,7 +35,7 @@ export default async function HalamanBukaTraining({ params }: PageProps<"/traini
 
   return (
     <main>
-      <Judul kecil={b.jenis === "pdf" ? "Bahan training · PDF" : "Bahan training · Video"}>{b.judul}</Judul>
+      <Judul ikon={GraduationCap} kecil={b.jenis === "pdf" ? "Bahan training · PDF" : "Bahan training · Video"}>{b.judul}</Judul>
       <div className="mb-4">
         <TautanTombol href={kembali}>← Daftar bahan</TautanTombol>
       </div>

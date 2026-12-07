@@ -1,3 +1,4 @@
+import { Settings } from "lucide-react";
 import { FormAksi } from "@/components/form-aksi";
 import { Isian, Judul, Kotak, Lipatan, Pilihan, TautanTombol } from "@/components/ui";
 import { wajibAdmin } from "@/lib/sesi";
@@ -14,7 +15,7 @@ export default async function HalamanAdmin() {
 
   return (
     <main>
-      <Judul kecil="Admin">Tim &amp; kelompok</Judul>
+      <Judul ikon={Settings} kecil="Admin">Tim &amp; kelompok</Judul>
       <div className="mb-4 flex gap-2">
         <TautanTombol href="/beranda">← Beranda</TautanTombol>
         <TautanTombol href="/admin/akun">Akun &amp; peran →</TautanTombol>

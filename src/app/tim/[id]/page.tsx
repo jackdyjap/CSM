@@ -1,3 +1,4 @@
+import { UsersRound } from "lucide-react";
 import { redirect } from "next/navigation";
 import { RingkasanTim, type Baris } from "@/components/ringkasan-tim";
 import { Judul, Pesan, TautanTombol } from "@/components/ui";
@@ -18,7 +19,7 @@ export default async function HalamanDashboardTim({ params }: PageProps<"/tim/[i
 
   return (
     <main>
-      <Judul kecil={peran.admin ? "Admin · dashboard tim" : "Ketua Tim · dashboard"}>{tim.nama}</Judul>
+      <Judul ikon={UsersRound} kecil={peran.admin ? "Admin · dashboard tim" : "Ketua Tim · dashboard"}>{tim.nama}</Judul>
       <div className="mb-4">
         <TautanTombol href={peran.admin ? "/admin" : "/beranda"}>← {peran.admin ? "Tim & kelompok" : "Beranda"}</TautanTombol>
       </div>

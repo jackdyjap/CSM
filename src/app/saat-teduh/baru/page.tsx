@@ -1,3 +1,4 @@
+import { BookOpen } from "lucide-react";
 import { FormAksi } from "@/components/form-aksi";
 import { IsianSaatTeduh } from "@/components/isian-saat-teduh";
 import { Judul, Kotak, TautanTombol } from "@/components/ui";
@@ -9,7 +10,7 @@ export default async function HalamanCatatSaatTeduh() {
   await wajibMasuk();
   return (
     <main>
-      <Judul>Catat saat teduh</Judul>
+      <Judul ikon={BookOpen}>Catat saat teduh</Judul>
       <div className="mb-4">
         <TautanTombol href="/saat-teduh">← Saat Teduh</TautanTombol>
       </div>

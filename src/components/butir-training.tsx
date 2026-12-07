@@ -41,7 +41,7 @@ export function ButirTraining({
           <div className="flex flex-wrap items-start gap-2">
             <Link
               href={`/training/${b.id}`}
-              className="inline-flex min-h-11 items-center rounded-lg bg-utama px-4 py-2 font-medium text-white hover:opacity-90 dark:text-black"
+              className="inline-flex min-h-11 items-center rounded-xl bg-utama px-4 py-2 font-semibold text-di-utama shadow-sm shadow-utama/30 hover:brightness-110"
             >
               {b.jenis === "pdf" ? "Buka" : "Putar"}
             </Link>

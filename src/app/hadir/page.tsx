@@ -1,3 +1,4 @@
+import { QrCode } from "lucide-react";
 import { Judul, Kotak, Pesan, TautanTombol } from "@/components/ui";
 import { kodePertemuanDariQr } from "@/lib/kartu";
 import { wajibMasuk } from "@/lib/sesi";
@@ -12,7 +13,7 @@ export default async function HalamanHadir({ searchParams }: PageProps<"/hadir">
 
   return (
     <main>
-      <Judul kecil={peran.anggota ? `Anggota ${peran.anggota.kelompok_nama}` : undefined}>Check-in pertemuan</Judul>
+      <Judul ikon={QrCode} kecil={peran.anggota ? `Anggota ${peran.anggota.kelompok_nama}` : undefined}>Check-in pertemuan</Judul>
       {peran.anggota ? (
         <Kotak>
           <CheckIn kodeAwal={kode} aksi={checkIn} />

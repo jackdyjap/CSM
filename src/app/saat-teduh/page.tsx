@@ -1,3 +1,4 @@
+import { BookOpen } from "lucide-react";
 import { DaftarSaatTeduh } from "@/components/daftar-saat-teduh";
 import { FormPeriodeTeduh } from "@/components/form-periode-teduh";
 import { GrafikBatangTeduh, GrafikDonat, type BatangTeduh } from "@/components/grafik-saat-teduh";
@@ -107,7 +108,7 @@ export default async function HalamanSaatTeduh({ searchParams }: PageProps<"/saa
 
   return (
     <main>
-      <Judul kecil="Catatan pribadi Anda">Saat Teduh</Judul>
+      <Judul ikon={BookOpen} kecil="Catatan pribadi Anda">Saat Teduh</Judul>
       <div className="mb-4 flex flex-wrap gap-2">
         <TautanTombol href="/beranda">← Beranda</TautanTombol>
         <TautanTombol href="/saat-teduh/baru" jenis="utama">

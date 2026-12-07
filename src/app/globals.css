@@ -1,9 +1,30 @@
 @import "tailwindcss";
 
 :root {
-  --latar: #f6f7f9;
-  --teks: #1b1f24;
-  --utama: #1d5fbf;
+  /* Tema "Segar" (keputusan 71): toska + jingga; kontras teks >= 4,5:1 (WCAG AA). */
+  --latar: #f0fdfa;
+  --latar-gradasi: linear-gradient(180deg, #ccfbf1 0, #f0fdfa 260px, #fff7ed 100%);
+  --teks: #1f2937;
+  --utama: #0f766e;
+  --utama-terang: #14b8a6;
+  --di-utama: #ffffff; /* teks di atas warna utama */
+  --aksen: #c2410c; /* lencana angka */
+  --pita: linear-gradient(135deg, #0f766e, #14b8a6);
+  /* Warna per fitur: teks/ikon dan latar lembutnya. */
+  --f-biru: #1d4ed8;
+  --f-biru-bg: #eff6ff;
+  --f-hijau: #047857;
+  --f-hijau-bg: #ecfdf5;
+  --f-ungu: #6d28d9;
+  --f-ungu-bg: #f5f3ff;
+  --f-oranye: #c2410c;
+  --f-oranye-bg: #fff7ed;
+  --f-pink: #be185d;
+  --f-pink-bg: #fdf2f8;
+  --f-toska: #0f766e;
+  --f-toska-bg: #f0fdfa;
+  --f-batu: #475569;
+  --f-batu-bg: #f1f5f9;
   /* Warna grafik (divalidasi alat dataviz: kontras >= 3:1 terhadap latar kartu). */
   --seri: #2a78d6;
   --seri-rgb: 42 120 214;
@@ -21,12 +42,31 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --latar: #111418;
+    --latar: #0b1514;
+    --latar-gradasi: linear-gradient(180deg, #0f2a27 0, #0b1514 260px, #111418 100%);
     --teks: #e7eaee;
-    --utama: #6ea8ff;
+    --utama: #2dd4bf;
+    --utama-terang: #5eead4;
+    --di-utama: #042f2e;
+    --aksen: #c2410c;
+    --pita: linear-gradient(135deg, #115e59, #0f766e);
+    --f-biru: #93c5fd;
+    --f-biru-bg: #1b2a3a;
+    --f-hijau: #6ee7b7;
+    --f-hijau-bg: #16302a;
+    --f-ungu: #c4b5fd;
+    --f-ungu-bg: #251f38;
+    --f-oranye: #fdba74;
+    --f-oranye-bg: #33241a;
+    --f-pink: #f9a8d4;
+    --f-pink-bg: #33202b;
+    --f-toska: #5eead4;
+    --f-toska-bg: #15302d;
+    --f-batu: #cbd5e1;
+    --f-batu-bg: #1e2530;
     --seri: #3987e5;
     --seri-rgb: 57 135 229;
-    --kartu: #1d2024;
+    --kartu: #15201f;
     --kat-1: #3987e5;
     --kat-2: #d95926;
     --kat-3: #199e70;
@@ -41,11 +81,17 @@
   --color-latar: var(--latar);
   --color-teks: var(--teks);
   --color-utama: var(--utama);
+  --color-di-utama: var(--di-utama);
+  --color-aksen: var(--aksen);
+  --color-kartu: var(--kartu);
   --color-seri: var(--seri);
 }
 
 body {
   background: var(--latar);
+  background-image: var(--latar-gradasi);
+  background-repeat: no-repeat;
+  min-height: 100dvh;
   color: var(--teks);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   -webkit-text-size-adjust: 100%;
@@ -74,6 +120,15 @@ summary {
 @media print {
   body {
     background: #fff;
+    background-image: none;
+    color: #000;
+  }
+  /* Pita judul tercetak polos. */
+  .pita {
+    background: none !important;
+    color: #000 !important;
+    margin: 0 0 8px !important;
+    padding: 0 !important;
   }
   body > div {
     max-width: none !important;

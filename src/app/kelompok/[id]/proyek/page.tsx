@@ -1,3 +1,4 @@
+import { ClipboardCheck } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { FormAksi } from "@/components/form-aksi";
@@ -34,7 +35,7 @@ export default async function HalamanProyek({ params }: PageProps<"/kelompok/[id
 
   return (
     <main>
-      <Judul kecil={kelompok.nama}>Proyek ketaatan</Judul>
+      <Judul ikon={ClipboardCheck} kecil={kelompok.nama}>Proyek ketaatan</Judul>
       <div className="mb-4">
         <TautanTombol href={`/kelompok/${id}`}>← Kelompok</TautanTombol>
       </div>

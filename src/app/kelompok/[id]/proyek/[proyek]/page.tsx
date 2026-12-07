@@ -1,3 +1,4 @@
+import { ClipboardCheck } from "lucide-react";
 import { redirect } from "next/navigation";
 import { FormAksi } from "@/components/form-aksi";
 import { LaporanProyek } from "@/components/laporan-proyek";
@@ -42,7 +43,7 @@ export default async function HalamanDetailProyek({ params }: PageProps<"/kelomp
 
   return (
     <main>
-      <Judul kecil={kelompok.nama}>{proyek.judul}</Judul>
+      <Judul ikon={ClipboardCheck} kecil={kelompok.nama}>{proyek.judul}</Judul>
       <div className="mb-4">
         <TautanTombol href={`/kelompok/${id}/proyek`}>← Daftar proyek</TautanTombol>
       </div>

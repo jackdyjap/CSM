@@ -1,3 +1,4 @@
+import { MessageCircle } from "lucide-react";
 import { redirect } from "next/navigation";
 import { FormAksi } from "@/components/form-aksi";
 import { GrafikBatangTeduh, GrafikDonat } from "@/components/grafik-saat-teduh";
@@ -83,7 +84,7 @@ export default async function HalamanMasukanMasuk({ searchParams }: PageProps<"/
 
   return (
     <main>
-      <Judul kecil={peran.admin ? "Admin: semua masukan" : undefined}>Laporan Masukan</Judul>
+      <Judul ikon={MessageCircle} kecil={peran.admin ? "Admin: semua masukan" : undefined}>Laporan Masukan</Judul>
       <div className="mb-4 flex flex-wrap gap-2">
         <TautanTombol href="/beranda">← Beranda</TautanTombol>
         <TautanTombol href="/masukan">Kirim masukan</TautanTombol>
@@ -164,7 +165,7 @@ export default async function HalamanMasukanMasuk({ searchParams }: PageProps<"/
       {URUTAN_STATUS.map((st) => {
         const daftar = semua.filter((m) => m.status === st);
         return (
-          <details key={st} open={st !== "selesai"} className="group/kel mb-4 rounded-xl border border-black/10 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-white/5">
+          <details key={st} open={st !== "selesai"} className="group/kel mb-4 rounded-2xl border border-black/5 bg-kartu p-4 shadow-[0_2px_10px_rgba(15,23,42,0.07)] dark:border-white/10">
             <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-lg font-semibold [&::-webkit-details-marker]:hidden">
               <span aria-hidden className="inline-block h-3 w-3 rounded-sm" style={{ background: WARNA_STATUS[st] }} />
               <span className="flex-1">

@@ -1,3 +1,4 @@
+import { ChartColumn } from "lucide-react";
 import {
   Judul,
   Kotak,
@@ -48,7 +49,7 @@ export default async function HalamanLaporanProyek({
   return (
     <main className="laporan">
       <div className="jangan-cetak">
-        <Judul kecil="Admin">Laporan proyek ketaatan</Judul>
+        <Judul ikon={ChartColumn} kecil="Admin">Laporan proyek ketaatan</Judul>
         <div className="mb-4 flex flex-wrap gap-2">
           <TautanTombol href="/beranda">← Beranda</TautanTombol>
           <TautanTombol href="/admin/laporan">Laporan demografi</TautanTombol>

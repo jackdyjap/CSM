@@ -1,3 +1,4 @@
+import { KeyRound } from "lucide-react";
 import { Judul, Kotak, Pesan, TautanTombol } from "@/components/ui";
 import { buatClientAdmin } from "@/lib/supabase/admin";
 import { FormAturUlang } from "./form-atur-ulang";
@@ -10,7 +11,7 @@ export default async function HalamanAturUlang({ params }: PageProps<"/atur-ulan
   if (!tautan?.berlaku) {
     return (
       <main>
-        <Judul>Atur ulang kata sandi</Judul>
+        <Judul ikon={KeyRound}>Atur ulang kata sandi</Judul>
         <Pesan jenis="galat">
           Tautan ini tidak berlaku: mungkin sudah dipakai atau sudah lewat 24 jam. Minta tautan baru
           kepada pemimpin kelompok Anda.
@@ -22,7 +23,7 @@ export default async function HalamanAturUlang({ params }: PageProps<"/atur-ulan
 
   return (
     <main>
-      <Judul kecil={`Untuk ${tautan.nama}`}>Buat kata sandi baru</Judul>
+      <Judul ikon={KeyRound} kecil={`Untuk ${tautan.nama}`}>Buat kata sandi baru</Judul>
       <Kotak>
         <FormAturUlang token={token} />
       </Kotak>

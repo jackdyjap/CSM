@@ -1,3 +1,4 @@
+import { Mail } from "lucide-react";
 import { Judul, Kotak, Pesan, TautanTombol } from "@/components/ui";
 import { buatClientAdmin } from "@/lib/supabase/admin";
 import { FormDaftar } from "./form-daftar";
@@ -12,7 +13,7 @@ export default async function HalamanUndangan({ params }: PageProps<"/undangan/[
   if (!undangan?.berlaku) {
     return (
       <main>
-        <Judul>Undangan</Judul>
+        <Judul ikon={Mail}>Undangan</Judul>
         <Pesan jenis="galat">
           Tautan undangan ini tidak berlaku: mungkin sudah dipakai atau sudah lewat 7 hari. Minta
           tautan baru kepada pemimpin kelompok Anda.
@@ -24,7 +25,7 @@ export default async function HalamanUndangan({ params }: PageProps<"/undangan/[
 
   return (
     <main>
-      <Judul kecil={undangan.tim_nama}>Bergabung dengan {undangan.kelompok_nama}</Judul>
+      <Judul ikon={Mail} kecil={undangan.tim_nama}>Bergabung dengan {undangan.kelompok_nama}</Judul>
       <Kotak>
         <FormDaftar token={token} namaAwal={undangan.nama_anggota ?? ""} />
       </Kotak>

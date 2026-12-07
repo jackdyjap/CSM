@@ -1,3 +1,4 @@
+import { FileText } from "lucide-react";
 import { redirect } from "next/navigation";
 import { DaftarBahan } from "@/components/daftar-bahan";
 import { Judul, Kotak, TautanTombol } from "@/components/ui";
@@ -18,7 +19,7 @@ export default async function HalamanBahan() {
 
   return (
     <main>
-      <Judul kecil="Untuk pengurus">Bahan diskusi</Judul>
+      <Judul ikon={FileText} kecil="Untuk pengurus">Bahan diskusi</Judul>
       <div className="mb-4 flex flex-wrap gap-2">
         <TautanTombol href="/beranda">← Beranda</TautanTombol>
         {peran.admin ? <TautanTombol href="/admin/bahan">Kelola bahan</TautanTombol> : null}

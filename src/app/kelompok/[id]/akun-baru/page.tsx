@@ -1,3 +1,4 @@
+import { UserPlus } from "lucide-react";
 import { redirect } from "next/navigation";
 import { FormBuatAkun, type TujuanAkun } from "@/components/form-buat-akun";
 import { Judul, Kotak, TautanTombol } from "@/components/ui";
@@ -19,7 +20,7 @@ export default async function HalamanAkunBaru({ params }: PageProps<"/kelompok/[
 
   return (
     <main>
-      <Judul kecil={kelompok.nama}>Buat akun baru</Judul>
+      <Judul ikon={UserPlus} kecil={kelompok.nama}>Buat akun baru</Judul>
       <div className="mb-4">
         <TautanTombol href={`/kelompok/${id}`}>← Kembali</TautanTombol>
       </div>
