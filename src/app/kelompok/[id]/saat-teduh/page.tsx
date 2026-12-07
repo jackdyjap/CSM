@@ -20,8 +20,11 @@ export default async function HalamanSaatTeduhKelompok({ params, searchParams }:
   return (
     <main>
       <Judul kecil={`${kelompok.sebagai} · ${kelompok.tim_nama}`}>Saat teduh · {kelompok.nama}</Judul>
-      <div className="mb-4">
+      <div className="mb-4 flex flex-wrap gap-2">
         <TautanTombol href={`/kelompok/${id}`}>← Kelompok</TautanTombol>
+        <TautanTombol href={`/laporan-saat-teduh/cetak?bulan=${bulan}&g=${grafik}&cak=kelompok:${id}`}>
+          Unduh PDF
+        </TautanTombol>
       </div>
       <FormLaporanTeduh bulan={bulan} grafik={grafik} />
       <p className="mb-3 text-xs opacity-70">
