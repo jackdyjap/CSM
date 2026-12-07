@@ -333,3 +333,8 @@ Daftar keputusan yang sudah disetujui pemilik proyek, sebagai pelengkap `SPESIFI
     - **Beranda**: kotak per fitur (Admin batu, Kelompok/Keanggotaan biru, Tim toska, Saat Teduh hijau, Proyek ungu, Bahan oranye, Masukan merah muda) dengan ikon; jumlah Laporan Masukan sebagai lencana; pita judul menyebut peran. 35 halaman mendapat ikon di pita judulnya.
     - **Tidak berubah**: warna grafik (divalidasi ulang terhadap latar kartu gelap baru `#15201f`, lolos), halaman cetak/PDF (pita tercetak polos), susunan dan isi halaman.
     - PWA: warna tema `#0f766e`, ikon aplikasi diwarnai ulang toska (pengguna yang sudah memasang mungkin perlu memasang ulang untuk melihat ikon baru).
+72. **Halaman pasang aplikasi `/pasang`** (bisa dibuka tanpa login; tanpa perubahan database). Situs web tidak bisa membuat ikon di layar utama tanpa persetujuan pengguna, jadi caranya dibuat sesingkat mungkin:
+    - **Android/Chrome (dan komputer Chrome/Edge)**: tombol **Pasang aplikasi CSM** memunculkan jendela pasang bawaan (`beforeinstallprompt`). Bila jendela itu tidak tersedia, tampil langkah manual (menu ⋮ → Instal aplikasi).
+    - **iPhone/iPad di Safari**: panduan 3 langkah (Bagikan / Share → Tambahkan ke Layar Utama / Add to Home Screen → Tambah / Add). **Di aplikasi lain** (WhatsApp, Chrome, dsb.): diminta membuka di Safari, dengan tombol **Salin tautan**.
+    - **Sudah terpasang** (layar penuh/`standalone`): "Aplikasi CSM sudah terpasang".
+    - **Beranda**: pengingat kecil "Pasang aplikasi CSM di HP" (tombol pasang atau "Lihat caranya"), hilang setelah terpasang atau "Nanti saja" (disimpan di peramban).

@@ -1,3 +1,4 @@
+import { PengingatPasang } from "@/components/pasang-aplikasi";
 import { TombolKirim } from "@/components/tombol-kirim";
 import {
   BookOpen,
@@ -42,6 +43,8 @@ export default async function HalamanBeranda() {
       <Judul ikon={House} kecil={ringkasPeran || (peran.login ?? undefined)}>
         Halo, {peran.nama}
       </Judul>
+
+      <PengingatPasang />
 
       {tanpaPeran ? (
         <Pesan jenis="info">
