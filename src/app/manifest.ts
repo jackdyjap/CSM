@@ -8,7 +8,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
     name: "Absensi CSM",
-    short_name: "Absensi CSM",
+    short_name: "CSM", // nama di bawah ikon layar utama (keputusan 73)
     description: "Absensi dan pendataan anggota kelompok kecil.",
     lang: "id",
     start_url: "/beranda",

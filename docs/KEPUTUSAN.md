@@ -338,3 +338,4 @@ Daftar keputusan yang sudah disetujui pemilik proyek, sebagai pelengkap `SPESIFI
     - **iPhone/iPad di Safari**: panduan 3 langkah (Bagikan / Share → Tambahkan ke Layar Utama / Add to Home Screen → Tambah / Add). **Di aplikasi lain** (WhatsApp, Chrome, dsb.): diminta membuka di Safari, dengan tombol **Salin tautan**.
     - **Sudah terpasang** (layar penuh/`standalone`): "Aplikasi CSM sudah terpasang".
     - **Beranda**: pengingat kecil "Pasang aplikasi CSM di HP" (tombol pasang atau "Lihat caranya"), hilang setelah terpasang atau "Nanti saja" (disimpan di peramban).
+73. **Nama di bawah ikon layar utama menjadi "CSM"**: `short_name` di manifest (Android) dan `appleWebApp.title` (iPhone, terisi otomatis di "Tambahkan ke Layar Utama"). Nama lengkap "Absensi CSM" tetap dipakai di jendela pasang, daftar aplikasi, dan judul tab. Ikon yang sudah terpasang perlu dipasang ulang (iPhone) atau menunggu pembaruan Chrome (Android).

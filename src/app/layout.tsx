@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description: "Absensi dan pendataan anggota kelompok kecil.",
   applicationName: "Absensi CSM",
   // Dipasang di layar utama iPhone (Safari → Bagikan → Tambahkan ke Layar Utama): layar penuh, nama tetap.
-  appleWebApp: { capable: true, title: "Absensi CSM", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "CSM", statusBarStyle: "default" }, // nama di bawah ikon iPhone (keputusan 73)
   formatDetection: { telephone: false },
 };
 
