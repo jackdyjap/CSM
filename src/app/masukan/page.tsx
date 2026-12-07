@@ -1,14 +1,19 @@
 import { FormAksi } from "@/components/form-aksi";
 import { LabelStatus } from "@/components/masukan";
-import { Isian, IsianPanjang, Judul, Kotak, Pilihan, TautanTombol } from "@/components/ui";
-import { kirimMasukan } from "@/lib/aksi-masukan";
+import { InfoPending, PercakapanMasukan } from "@/components/percakapan-masukan";
+import { Isian, IsianPanjang, Judul, Kotak, Lipatan, Pilihan, TautanTombol } from "@/components/ui";
+import { balasMasukan, kirimMasukan } from "@/lib/aksi-masukan";
 import { waktuWib } from "@/lib/format";
 import {
   JENIS_MASUKAN,
   PANJANG_ISI_MAKS,
   PANJANG_JUDUL_MAKS,
+  pesanPerMasukan,
   pilihanTujuan,
+  STATUS_MASUKAN,
   TUJUAN_MASUKAN,
+  URUTAN_STATUS,
+  type PesanMasukan,
   type JenisMasukan,
   type StatusMasukan,
   type TujuanMasukan,
@@ -30,11 +35,18 @@ type MasukanSaya = {
   dibuat_pada: string;
 };
 
-/** Kirim masukan (keluhan, permasalahan, usulan) dan lihat tanggapannya (keputusan 28). */
+/**
+ * Kirim masukan (keluhan, permasalahan, usulan) dan ikuti tanggapannya (keputusan 28).
+ * Daftar per status, terbaru dulu; percakapan dua arah dan Balas (keputusan 69).
+ */
 export default async function HalamanMasukan() {
   const { supabase, peran } = await wajibMasuk();
   const { data } = await supabase.rpc("masukan_saya");
-  const daftar = (data ?? []) as MasukanSaya[];
+  const daftar = ((data ?? []) as MasukanSaya[]).sort((x, y) => y.dibuat_pada.localeCompare(x.dibuat_pada));
+  const { data: dataPesan } = daftar.length
+    ? await supabase.rpc("percakapan_masukan", { p_ids: daftar.map((m) => m.id) })
+    : { data: [] };
+  const perMasukan = pesanPerMasukan((dataPesan ?? []) as PesanMasukan[]);
   const tujuan = pilihanTujuan(peran);
   const bisaMenerima = peran.admin || peran.ketua_tim.length > 0 || peran.pemimpin.length > 0;
 
@@ -84,37 +96,95 @@ export default async function HalamanMasukan() {
         </FormAksi>
       </Kotak>
 
-      <Kotak judul="Masukan yang saya kirim">
-        {daftar.length === 0 ? (
+      <h2 className="mb-2 mt-6 text-lg font-semibold">Masukan yang saya kirim ({daftar.length})</h2>
+      {daftar.length === 0 ? (
+        <Kotak>
           <p className="opacity-70">Belum ada.</p>
-        ) : (
-          <ul className="divide-y divide-black/10 dark:divide-white/10">
-            {daftar.map((m) => (
-              <li key={m.id} className="py-3">
-                <div className="flex items-start justify-between gap-2">
-                  <p className="font-semibold">{m.judul}</p>
-                  <LabelStatus status={m.status} />
-                </div>
-                <p className="text-xs opacity-70">
-                  {JENIS_MASUKAN[m.jenis]} · untuk {TUJUAN_MASUKAN[m.tujuan]}
-                  {m.tujuan === "pemimpin" && m.kelompok_nama ? ` ${m.kelompok_nama}` : ""}
-                  {m.tujuan === "ketua_tim" && m.tim_nama ? ` ${m.tim_nama}` : ""}
-                  {m.anonim ? " · tanpa nama" : ""} · {waktuWib(m.dibuat_pada)}
-                </p>
-                <p className="mt-1 text-sm whitespace-pre-line">{m.isi}</p>
-                {m.balasan ? (
-                  <div className="mt-2 rounded-lg bg-black/5 p-2 text-sm dark:bg-white/10">
-                    <p className="text-xs font-semibold opacity-70">
-                      Balasan{m.dibalas_pada ? ` · ${waktuWib(m.dibalas_pada)}` : ""}
-                    </p>
-                    <p className="whitespace-pre-line">{m.balasan}</p>
-                  </div>
-                ) : null}
-              </li>
-            ))}
-          </ul>
-        )}
-      </Kotak>
+        </Kotak>
+      ) : (
+        <>
+          <InfoPending
+            belum={daftar.filter((m) => m.status === "baru").length}
+            ditangani={daftar.filter((m) => m.status === "ditangani").length}
+          />
+          <p className="mb-2 text-sm opacity-70">Terbaru dulu. Ketuk judul untuk isi, percakapan, dan Balas.</p>
+          {URUTAN_STATUS.map((st) => {
+            const isi = daftar.filter((m) => m.status === st);
+            return (
+              <details
+                key={st}
+                open={st !== "selesai"}
+                className="group/kel mb-4 rounded-xl border border-black/10 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-white/5"
+              >
+                <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+                  <span className="flex-1">
+                    {STATUS_MASUKAN[st]} ({isi.length})
+                  </span>
+                  <span className="text-sm font-normal opacity-60" aria-hidden>
+                    <span className="group-open/kel:hidden">▾</span>
+                    <span className="hidden group-open/kel:inline">▴</span>
+                  </span>
+                </summary>
+                {isi.length === 0 ? (
+                  <p className="mt-2 text-sm opacity-70">Tidak ada.</p>
+                ) : (
+                  <ul className="mt-2 divide-y divide-black/10 dark:divide-white/10">
+                    {isi.map((m) => {
+                      const pesan = perMasukan.get(m.id) ?? [];
+                      const adaBalasan = pesan.length > 0 && !pesan[pesan.length - 1].dari_pengirim;
+                      return (
+                        <li key={m.id}>
+                          <details className="group/butir">
+                            <summary className="-mx-2 flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-lg px-2 py-1 hover:bg-black/5 dark:hover:bg-white/10 [&::-webkit-details-marker]:hidden">
+                              <span className="min-w-0 flex-1">
+                                <span className="block font-medium">{m.judul}</span>
+                                <span className="block text-xs opacity-70">
+                                  {JENIS_MASUKAN[m.jenis]} · {waktuWib(m.dibuat_pada)}
+                                </span>
+                              </span>
+                              {adaBalasan && m.status !== "selesai" ? (
+                                <span className="rounded-md border border-blue-700/50 px-2 py-0.5 text-xs font-semibold text-blue-800 dark:text-blue-300">
+                                  Ada balasan
+                                </span>
+                              ) : null}
+                              <span className="text-sm opacity-60" aria-hidden>
+                                <span className="group-open/butir:hidden">▾</span>
+                                <span className="hidden group-open/butir:inline">▴</span>
+                              </span>
+                            </summary>
+                            <div className="mb-3 ml-1 mt-1 space-y-2 border-l-2 border-black/10 pl-3 dark:border-white/15">
+                              <div className="flex flex-wrap items-center gap-2">
+                                <LabelStatus status={m.status} />
+                                <span className="text-xs opacity-70">
+                                  untuk {TUJUAN_MASUKAN[m.tujuan]}
+                                  {m.tujuan === "pemimpin" && m.kelompok_nama ? ` ${m.kelompok_nama}` : ""}
+                                  {m.tujuan === "ketua_tim" && m.tim_nama ? ` ${m.tim_nama}` : ""}
+                                  {m.anonim ? " · tanpa nama" : ""}
+                                </span>
+                              </div>
+                              <p className="text-sm whitespace-pre-line">{m.isi}</p>
+                              <PercakapanMasukan pesan={pesan} />
+                              {m.status === "selesai" ? (
+                                <p className="text-xs opacity-70">Masukan ini sudah selesai; percakapan ditutup.</p>
+                              ) : (
+                                <Lipatan judul="Balas">
+                                  <FormAksi aksi={balasMasukan.bind(null, m.id)} tombol="Kirim balasan">
+                                    <IsianPanjang label="Pesan" name="isi" rows={3} maxLength={PANJANG_ISI_MAKS} required />
+                                  </FormAksi>
+                                </Lipatan>
+                              )}
+                            </div>
+                          </details>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+              </details>
+            );
+          })}
+        </>
+      )}
     </main>
   );
 }

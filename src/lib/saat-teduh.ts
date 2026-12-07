@@ -40,6 +40,35 @@ export function tanggalPendek(tanggal: string) {
   return formatTanggal.format(new Date(`${tanggal}T00:00:00Z`));
 }
 
+/** Waktu sekarang di WIB sebagai milidetik "jam dinding" (dibandingkan dengan tanggal+jam tanpa zona). */
+export function kiniWibMs() {
+  const b = Object.fromEntries(
+    new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Jakarta",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+    })
+      .formatToParts(new Date())
+      .map((x) => [x.type, x.value]),
+  );
+  return Date.parse(`${b.year}-${b.month}-${b.day}T${b.hour}:${b.minute}:00Z`);
+}
+
+/**
+ * Pesan galat bila waktu selesai (tanggal + jam mulai + durasi) belum terjadi
+ * (keputusan 68), atau null bila boleh. Jam "HH:MM".
+ */
+export function periksaWaktuSelesai(tanggal: string, jam: string, durasi: number): string | null {
+  const selesai = Date.parse(`${tanggal}T${jam}:00Z`) + durasi * 60_000;
+  if (selesai <= kiniWibMs()) return null;
+  const j = new Date(selesai).toISOString().slice(11, 16).replace(":", ".");
+  return `Waktu selesai saat teduh (${jam.replace(":", ".")} + ${durasi} menit = ${j}) belum terjadi. Periksa jam mulai dan durasinya.`;
+}
+
 /** "05:30:00" -> "05.30" */
 export const jamPendek = (jam: string) => jam.slice(0, 5).replace(":", ".");
 

@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { periksaBacaan, versiSah } from "@/lib/alkitab";
 import { pesanGalat } from "@/lib/galat";
 import type { HasilAksi } from "@/lib/hasil";
-import { DURASI_MAKS, hariIniWib, TUNTUNAN_MAKS } from "@/lib/saat-teduh";
+import { DURASI_MAKS, hariIniWib, periksaWaktuSelesai, TUNTUNAN_MAKS } from "@/lib/saat-teduh";
 import { wajibMasuk } from "@/lib/sesi";
 
 // Hanya pemilik yang bisa menambah/mengubah/menghapus; dijaga aturan akses database (keputusan 58).
@@ -32,6 +32,8 @@ function bacaIsian(fd: FormData) {
   if (durasi == null || !Number.isInteger(durasi) || durasi < 1 || durasi > DURASI_MAKS) {
     return { galat: `Durasi diisi angka menit, 1 sampai ${DURASI_MAKS}.` };
   }
+  const lewat = periksaWaktuSelesai(tanggal, jam, durasi);
+  if (lewat) return { galat: lewat };
   if (!versiSah(versi)) return { galat: "Pilih versi Alkitab." };
   // Hanya satu ujung ayat diisi = satu ayat saja.
   if (ayatAwal != null && ayatAkhir == null) ayatAkhir = ayatAwal;

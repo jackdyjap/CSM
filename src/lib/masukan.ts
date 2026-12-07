@@ -6,8 +6,9 @@ export const JENIS_MASUKAN = {
   usulan: "Usulan perbaikan",
 } as const;
 
+/** "baru" tampil sebagai "Belum direspon" (keputusan 69). */
 export const STATUS_MASUKAN = {
-  baru: "Baru",
+  baru: "Belum direspon",
   ditangani: "Sedang ditangani",
   selesai: "Selesai",
 } as const;
@@ -49,4 +50,25 @@ export function pilihanTujuan(peran: {
   }
   daftar.push({ nilai: "admin|", label: "Admin" });
   return daftar;
+}
+
+/** Urutan kelompok status di daftar masukan. */
+export const URUTAN_STATUS: StatusMasukan[] = ["baru", "ditangani", "selesai"];
+
+/** Satu pesan percakapan masukan (keputusan 69). */
+export type PesanMasukan = {
+  id: string;
+  masukan_id: string;
+  dari_pengirim: boolean;
+  penulis_nama: string | null;
+  milik_saya: boolean;
+  isi: string;
+  dibuat_pada: string;
+};
+
+/** Mengelompokkan pesan per masukan (urutan terlama dulu tetap). */
+export function pesanPerMasukan(pesan: PesanMasukan[]) {
+  const per = new Map<string, PesanMasukan[]>();
+  for (const p of pesan) per.set(p.masukan_id, [...(per.get(p.masukan_id) ?? []), p]);
+  return per;
 }
