@@ -23,7 +23,7 @@ export function Judul({ children, kecil, ikon: Ikon }: { children: ReactNode; ke
       className="pita -mx-4 -mt-6 mb-5 rounded-b-3xl px-5 pb-6 pt-5 text-white shadow-md"
       style={{ background: "var(--pita)" }}
     >
-      <p className="text-xs font-medium uppercase tracking-widest opacity-90">Absensi CSM</p>
+      <p className="text-xs font-medium tracking-wide opacity-90">CSM - COOL Support Ministry</p>
       <h1 className="mt-1 flex items-center gap-2 text-2xl font-bold">
         {Ikon ? <Ikon aria-hidden className="h-6 w-6 flex-none opacity-90" /> : null}
         <span>{children}</span>

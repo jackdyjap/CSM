@@ -19,7 +19,7 @@ export default async function HalamanMasuk({ searchParams }: PageProps<"/masuk">
 
   return (
     <main>
-      <Judul ikon={LogIn} kecil="Absensi kelompok kecil">Masuk</Judul>
+      <Judul ikon={LogIn}>Masuk</Judul>
       <Kotak>
         {teksPesan ? <Pesan jenis="sukses">{teksPesan}</Pesan> : null}
         {tujuan.startsWith("/hadir") ? (
